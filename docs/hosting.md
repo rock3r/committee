@@ -4,7 +4,7 @@ Committee runs the administrator workspace locally and hosts a read-only copy fo
 
 | Runtime | Responsibilities and requirements |
 | --- | --- |
-| Admin | Node 26 or later and Python 3.9 or later run imports, research, approvals and bundle creation. SQLite and source/evidence files stay private. |
+| Admin | Node 26 or later, pnpm 10 and Python 3.9 or later run imports, research, approvals and bundle creation. SQLite and source/evidence files stay private. |
 | Reader | A Cloudflare Worker serves frontend assets and selected bundles from private R2 storage. It holds no SQLite database, Python runtime, Sessionize login or model keys. |
 
 The admin Mac can go offline after publication. Bundles still identify speakers and proposals and contain approved findings. Get permission from the event owner before distributing them. Protected hosting alone grants no permission to publish a historical dataset.
@@ -16,9 +16,9 @@ Preview the exact fields before upload. Local Workers runtime tests passed. Depl
 Run these commands from the source folder:
 
 ```sh
-npm ci
+pnpm install --frozen-lockfile
 node scripts/build-reader.mjs
-npx wrangler login
+pnpm exec wrangler login
 ```
 
 The lockfile pins Wrangler 4.132.0. `build-reader.mjs` copies exactly four source assets into `.reader-assets`. It excludes the private data directory, tests and provider configuration.
@@ -27,7 +27,7 @@ Select the intended Cloudflare account explicitly:
 
 ```sh
 export CLOUDFLARE_ACCOUNT_ID=YOUR_ACCOUNT_ID
-npx wrangler r2 bucket create committee-private-bundles
+pnpm exec wrangler r2 bucket create committee-private-bundles
 ```
 
 Set the Worker and bucket names in `hosting/wrangler.jsonc`. Keep the R2 bucket private. Leave its r2.dev URL and public custom domains disabled. Read access must go through the Worker binding.
@@ -35,8 +35,8 @@ Set the Worker and bucket names in `hosting/wrangler.jsonc`. Keep the R2 bucket 
 Use a password manager to generate a random publisher token with at least 32 characters. Enter it through Wrangler's interactive secret prompt:
 
 ```sh
-npx wrangler secret put PUBLISH_TOKEN --config hosting/wrangler.jsonc
-npx wrangler deploy --config hosting/wrangler.jsonc
+pnpm exec wrangler secret put PUBLISH_TOKEN --config hosting/wrangler.jsonc
+pnpm exec wrangler deploy --config hosting/wrangler.jsonc
 ```
 
 Keep the publisher token out of command arguments, repositories, userscripts and reviewer invitations. An operator must separately deploy code and upload real bundles. Rebuild the four assets before each later code deployment.
@@ -87,7 +87,7 @@ Exported bundles currently contain no ranks, comments or votes.
 
 ```sh
 node scripts/build-reader.mjs
-npx wrangler dev --local --config hosting/wrangler.jsonc --port 43201
+pnpm exec wrangler dev --local --config hosting/wrangler.jsonc --port 43201
 ```
 
 Put a fictional publisher secret in gitignored `hosting/.dev.vars` for local tests. Keep production secrets and real proposal datasets out of fixtures.

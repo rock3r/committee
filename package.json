@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "packageManager": "pnpm@10.34.9",
   "engines": {
     "node": ">=26.0.0"
   },
@@ -14,7 +15,7 @@
     "typecheck": "tsc --pretty false",
     "test:python": "python3 -m unittest discover -s test -p '*_test.py'",
     "build:reader": "node scripts/build-reader.mjs",
-    "check": "npm run lint && npm run typecheck && npm test && npm run test:web && npm run test:python && npm run build:reader && npm run check:release",
+    "check": "pnpm run lint && pnpm run typecheck && pnpm test && pnpm run test:web && pnpm run test:python && pnpm run build:reader && pnpm run check:release",
     "demo": "node scripts/demo.ts",
     "check:release": "node scripts/check-release.mjs"
   },
@@ -26,6 +27,12 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.70.0",
     "wrangler": "^4.132.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
   },
   "license": "Apache-2.0"
 }

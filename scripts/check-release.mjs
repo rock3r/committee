@@ -1,7 +1,7 @@
 import { readdirSync,readFileSync,statSync,existsSync } from 'node:fs';
 import { join,dirname,resolve } from 'node:path';
 const roots=['src','web','hosting','scripts','test','docs','.github'];
-const files=['DESIGN.md','PRODUCT.md','.gitignore','README.md','CONTRIBUTING.md','SECURITY.md','package.json','package-lock.json','tsconfig.json','eslint.config.mjs'];
+const files=['DESIGN.md','PRODUCT.md','.gitignore','README.md','CONTRIBUTING.md','SECURITY.md','package.json','pnpm-lock.yaml','tsconfig.json','eslint.config.mjs'];
 function walk(path){for(const name of readdirSync(path)){if(name==='__pycache__'||name==='.wrangler'||name.startsWith('.dev.vars'))continue;const p=join(path,name);if(statSync(p).isDirectory())walk(p);else files.push(p);}}
 roots.forEach(walk);
 const errors=[];

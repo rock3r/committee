@@ -8,11 +8,11 @@ Committee is a **pilot**. Automated tests cover the local admin and reader. Rele
 
 ## Try it with fictional data
 
-Install Node.js 26 or later and Python 3.9 or later.
+Install Node.js 26 or later, pnpm 10, and Python 3.9 or later.
 
 ```sh
-npm ci
-npm run demo
+pnpm install --frozen-lockfile
+pnpm demo
 ```
 
 Open `http://127.0.0.1:43129`. Read the token from the file whose path appears in the terminal, then paste it into the page.
@@ -22,7 +22,7 @@ Each demo run creates a temporary directory. The demo uses fictional records and
 ## Run your workspace
 
 ```sh
-REVIEW_HELPER_DATA=/absolute/path/outside/the/repository npm start
+REVIEW_HELPER_DATA=/absolute/path/outside/the/repository pnpm start
 ```
 
 Open the address in the terminal. The server creates a local access token and prints its file path. Keep the token private.
@@ -52,8 +52,8 @@ Reviewers use invitation codes to access the reader without accessing the admin 
 ## Development
 
 ```sh
-npm ci
-npm run check
+pnpm install --frozen-lockfile
+pnpm check
 ```
 
 The check runs ESLint, TypeScript checking, backend and Worker tests, frontend tests, Python collector tests and the reader asset build. Tests use fictional records without provider keys. Continuous integration (CI) runs the same command on Linux.

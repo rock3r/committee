@@ -4,11 +4,11 @@ Administrators import data, review findings and publish revisions in a local wor
 
 ## Start locally
 
-Install Node.js 26 or later and Python 3.9 or later. Run `npm ci`. Set `REVIEW_HELPER_DATA` to a directory outside the checkout, then start the service.
+Install Node.js 26 or later, pnpm 10, and Python 3.9 or later. Run `pnpm install --frozen-lockfile`. Set `REVIEW_HELPER_DATA` to a directory outside the checkout, then start the service.
 
 Open the address that the server prints. Read the access token from the file whose path the server prints. Paste the token into the browser. The browser stores it until you choose **Lock**. Keep the admin on loopback and its port closed to the internet.
 
-To try Committee with fictional data, run `npm run demo`. The demo uses a temporary database.
+To try Committee with fictional data, run `pnpm demo`. The demo uses a temporary database.
 
 ## Import an event
 
