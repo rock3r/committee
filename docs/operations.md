@@ -13,7 +13,7 @@ Keep the access token, database, API source URLs, publication target and analysi
 5. Preview the bundle and inspect its fields. Publish the reviewed revision.
 6. Give reviewers read-only invitations. Revoke them when reviewers finish.
 
-Scheduled sync needs the process running and the machine awake. Committee installs no launchd service. You can run `npm start` with an existing process manager. Use absolute working and data paths, and supply the required credentials through its environment.
+Scheduled sync needs the process running and the machine awake. Committee installs no launchd service. You can run `pnpm start` with an existing process manager. Use absolute working and data paths, and supply the required credentials through its environment.
 
 The service uses a process ID (PID) lock to prevent concurrent access to the same private store. It recovers stale locks after their processes exit. Leave locks for running processes in place.
 

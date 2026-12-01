@@ -32,7 +32,7 @@ Use a local credential manager to export keys into the server environment. Then 
 
 ```sh
 REVIEW_HELPER_DATA=/absolute/private-data node src/cli.ts analysis-config /absolute/private-config.json
-REVIEW_HELPER_DATA=/absolute/private-data npm start
+REVIEW_HELPER_DATA=/absolute/private-data pnpm start
 ```
 
 The configuration stores environment-variable names. API keys stay out of the configuration, browser and published bundle.
